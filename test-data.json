@@ -1,0 +1,1679 @@
+{
+  "app": "naomi-kakeibo",
+  "version": 1,
+  "exportedAt": "2026-12-08T06:37:12.371Z",
+  "records": [
+    {
+      "id": 1765000000015,
+      "type": "expense",
+      "date": "2026-09-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000008,
+      "type": "expense",
+      "date": "2026-09-03",
+      "amount": 3860,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000016,
+      "type": "expense",
+      "date": "2026-09-06",
+      "amount": 6900,
+      "category": "被服",
+      "memo": "秋物ブラウス",
+      "waste": false
+    },
+    {
+      "id": 1765000000012,
+      "type": "expense",
+      "date": "2026-09-08",
+      "amount": 520,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": true
+    },
+    {
+      "id": 1765000000002,
+      "type": "expense",
+      "date": "2026-09-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000009,
+      "type": "expense",
+      "date": "2026-09-10",
+      "amount": 4820,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000006,
+      "type": "expense",
+      "date": "2026-09-12",
+      "amount": 7800,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000017,
+      "type": "expense",
+      "date": "2026-09-13",
+      "amount": 2800,
+      "category": "交際",
+      "memo": "友人とランチ",
+      "waste": false
+    },
+    {
+      "id": 1765000000007,
+      "type": "expense",
+      "date": "2026-09-14",
+      "amount": 2900,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000004,
+      "type": "expense",
+      "date": "2026-09-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000018,
+      "type": "expense",
+      "date": "2026-09-15",
+      "amount": 5500,
+      "category": "交際",
+      "memo": "敬老の日 母へのプレゼント",
+      "waste": false
+    },
+    {
+      "id": 1765000000014,
+      "type": "expense",
+      "date": "2026-09-16",
+      "amount": 1930,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000010,
+      "type": "expense",
+      "date": "2026-09-17",
+      "amount": 4230,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000019,
+      "type": "expense",
+      "date": "2026-09-19",
+      "amount": 1900,
+      "category": "娯楽",
+      "memo": "映画",
+      "waste": false
+    },
+    {
+      "id": 1765000000005,
+      "type": "expense",
+      "date": "2026-09-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000013,
+      "type": "expense",
+      "date": "2026-09-20",
+      "amount": 1300,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": false
+    },
+    {
+      "id": 1765000000020,
+      "type": "expense",
+      "date": "2026-09-22",
+      "amount": 3200,
+      "category": "医療",
+      "memo": "歯科（定期検診）",
+      "waste": false
+    },
+    {
+      "id": 1765000000011,
+      "type": "expense",
+      "date": "2026-09-24",
+      "amount": 4770,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000000,
+      "type": "income",
+      "date": "2026-09-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000001,
+      "type": "expense",
+      "date": "2026-09-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000003,
+      "type": "expense",
+      "date": "2026-09-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000021,
+      "type": "expense",
+      "date": "2026-09-28",
+      "amount": 7700,
+      "category": "その他",
+      "memo": "美容院（カット・カラー）",
+      "waste": false
+    },
+    {
+      "id": 1765000000038,
+      "type": "expense",
+      "date": "2026-10-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000031,
+      "type": "expense",
+      "date": "2026-10-03",
+      "amount": 5240,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000039,
+      "type": "expense",
+      "date": "2026-10-04",
+      "amount": 11000,
+      "category": "医療",
+      "memo": "健康診断 オプション（乳がん検診）",
+      "waste": false
+    },
+    {
+      "id": 1765000000035,
+      "type": "expense",
+      "date": "2026-10-08",
+      "amount": 870,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": true
+    },
+    {
+      "id": 1765000000024,
+      "type": "expense",
+      "date": "2026-10-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000032,
+      "type": "expense",
+      "date": "2026-10-10",
+      "amount": 4410,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000040,
+      "type": "expense",
+      "date": "2026-10-11",
+      "amount": 14600,
+      "category": "交通",
+      "memo": "新幹線（温泉旅行）",
+      "waste": false
+    },
+    {
+      "id": 1765000000041,
+      "type": "expense",
+      "date": "2026-10-11",
+      "amount": 32000,
+      "category": "娯楽",
+      "memo": "温泉旅行（1泊）",
+      "waste": false
+    },
+    {
+      "id": 1765000000028,
+      "type": "expense",
+      "date": "2026-10-12",
+      "amount": 5600,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000029,
+      "type": "expense",
+      "date": "2026-10-14",
+      "amount": 3300,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000026,
+      "type": "expense",
+      "date": "2026-10-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000037,
+      "type": "expense",
+      "date": "2026-10-16",
+      "amount": 3480,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000033,
+      "type": "expense",
+      "date": "2026-10-17",
+      "amount": 4620,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000030,
+      "type": "expense",
+      "date": "2026-10-18",
+      "amount": 4600,
+      "category": "水道光熱",
+      "memo": "水道代（2か月分）",
+      "waste": false
+    },
+    {
+      "id": 1765000000042,
+      "type": "expense",
+      "date": "2026-10-18",
+      "amount": 8000,
+      "category": "交際",
+      "memo": "同窓会",
+      "waste": false
+    },
+    {
+      "id": 1765000000027,
+      "type": "expense",
+      "date": "2026-10-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000036,
+      "type": "expense",
+      "date": "2026-10-20",
+      "amount": 1000,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": false
+    },
+    {
+      "id": 1765000000034,
+      "type": "expense",
+      "date": "2026-10-24",
+      "amount": 4260,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000043,
+      "type": "income",
+      "date": "2026-10-24",
+      "amount": 3200,
+      "category": "その他",
+      "memo": "フリマアプリ売上",
+      "waste": false
+    },
+    {
+      "id": 1765000000022,
+      "type": "income",
+      "date": "2026-10-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000023,
+      "type": "expense",
+      "date": "2026-10-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000025,
+      "type": "expense",
+      "date": "2026-10-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000044,
+      "type": "expense",
+      "date": "2026-10-31",
+      "amount": 1200,
+      "category": "食品",
+      "memo": "ハロウィン限定スイーツ",
+      "waste": true
+    },
+    {
+      "id": 1765000000060,
+      "type": "expense",
+      "date": "2026-11-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000053,
+      "type": "expense",
+      "date": "2026-11-03",
+      "amount": 3350,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000061,
+      "type": "expense",
+      "date": "2026-11-03",
+      "amount": 2000,
+      "category": "娯楽",
+      "memo": "美術館",
+      "waste": false
+    },
+    {
+      "id": 1765000000057,
+      "type": "expense",
+      "date": "2026-11-08",
+      "amount": 710,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": true
+    },
+    {
+      "id": 1765000000062,
+      "type": "expense",
+      "date": "2026-11-08",
+      "amount": 29800,
+      "category": "被服",
+      "memo": "ウールコート",
+      "waste": false
+    },
+    {
+      "id": 1765000000063,
+      "type": "expense",
+      "date": "2026-11-08",
+      "amount": 14300,
+      "category": "被服",
+      "memo": "ショートブーツ",
+      "waste": true
+    },
+    {
+      "id": 1765000000047,
+      "type": "expense",
+      "date": "2026-11-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000054,
+      "type": "expense",
+      "date": "2026-11-10",
+      "amount": 4740,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000051,
+      "type": "expense",
+      "date": "2026-11-12",
+      "amount": 6900,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000052,
+      "type": "expense",
+      "date": "2026-11-14",
+      "amount": 4400,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000064,
+      "type": "expense",
+      "date": "2026-11-14",
+      "amount": 8980,
+      "category": "日用品",
+      "memo": "加湿器",
+      "waste": false
+    },
+    {
+      "id": 1765000000049,
+      "type": "expense",
+      "date": "2026-11-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000059,
+      "type": "expense",
+      "date": "2026-11-16",
+      "amount": 3180,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000055,
+      "type": "expense",
+      "date": "2026-11-17",
+      "amount": 3350,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000050,
+      "type": "expense",
+      "date": "2026-11-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000058,
+      "type": "expense",
+      "date": "2026-11-20",
+      "amount": 990,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": true
+    },
+    {
+      "id": 1765000000065,
+      "type": "expense",
+      "date": "2026-11-21",
+      "amount": 6000,
+      "category": "医療",
+      "memo": "整体",
+      "waste": false
+    },
+    {
+      "id": 1765000000066,
+      "type": "expense",
+      "date": "2026-11-23",
+      "amount": 5000,
+      "category": "交際",
+      "memo": "友人の誕生日プレゼント",
+      "waste": false
+    },
+    {
+      "id": 1765000000056,
+      "type": "expense",
+      "date": "2026-11-24",
+      "amount": 6090,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000045,
+      "type": "income",
+      "date": "2026-11-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000046,
+      "type": "expense",
+      "date": "2026-11-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000048,
+      "type": "expense",
+      "date": "2026-11-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000067,
+      "type": "expense",
+      "date": "2026-11-28",
+      "amount": 7700,
+      "category": "その他",
+      "memo": "美容院（カット・カラー）",
+      "waste": false
+    },
+    {
+      "id": 1765000000084,
+      "type": "expense",
+      "date": "2026-12-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000077,
+      "type": "expense",
+      "date": "2026-12-03",
+      "amount": 5400,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000086,
+      "type": "expense",
+      "date": "2026-12-05",
+      "amount": 30000,
+      "category": "その他",
+      "memo": "ふるさと納税",
+      "waste": false
+    },
+    {
+      "id": 1765000000087,
+      "type": "expense",
+      "date": "2026-12-06",
+      "amount": 3800,
+      "category": "日用品",
+      "memo": "大掃除用品",
+      "waste": false
+    },
+    {
+      "id": 1765000000081,
+      "type": "expense",
+      "date": "2026-12-08",
+      "amount": 660,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": true
+    },
+    {
+      "id": 1765000000070,
+      "type": "expense",
+      "date": "2026-12-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000078,
+      "type": "expense",
+      "date": "2026-12-10",
+      "amount": 3410,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000085,
+      "type": "income",
+      "date": "2026-12-10",
+      "amount": 450000,
+      "category": "給料",
+      "memo": "冬の賞与",
+      "waste": false
+    },
+    {
+      "id": 1765000000074,
+      "type": "expense",
+      "date": "2026-12-12",
+      "amount": 9800,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000088,
+      "type": "expense",
+      "date": "2026-12-12",
+      "amount": 6500,
+      "category": "交際",
+      "memo": "職場の忘年会",
+      "waste": false
+    },
+    {
+      "id": 1765000000089,
+      "type": "expense",
+      "date": "2026-12-12",
+      "amount": 4000,
+      "category": "交際",
+      "memo": "忘年会の二次会",
+      "waste": true
+    },
+    {
+      "id": 1765000000075,
+      "type": "expense",
+      "date": "2026-12-14",
+      "amount": 5900,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000072,
+      "type": "expense",
+      "date": "2026-12-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000083,
+      "type": "expense",
+      "date": "2026-12-16",
+      "amount": 3300,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000079,
+      "type": "expense",
+      "date": "2026-12-17",
+      "amount": 4400,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000076,
+      "type": "expense",
+      "date": "2026-12-18",
+      "amount": 4600,
+      "category": "水道光熱",
+      "memo": "水道代（2か月分）",
+      "waste": false
+    },
+    {
+      "id": 1765000000073,
+      "type": "expense",
+      "date": "2026-12-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000082,
+      "type": "expense",
+      "date": "2026-12-20",
+      "amount": 810,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": false
+    },
+    {
+      "id": 1765000000090,
+      "type": "expense",
+      "date": "2026-12-20",
+      "amount": 9800,
+      "category": "娯楽",
+      "memo": "クリスマスコンサート",
+      "waste": false
+    },
+    {
+      "id": 1765000000080,
+      "type": "expense",
+      "date": "2026-12-24",
+      "amount": 4650,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000091,
+      "type": "expense",
+      "date": "2026-12-24",
+      "amount": 4200,
+      "category": "食品",
+      "memo": "クリスマスケーキ",
+      "waste": false
+    },
+    {
+      "id": 1765000000068,
+      "type": "income",
+      "date": "2026-12-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000069,
+      "type": "expense",
+      "date": "2026-12-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000092,
+      "type": "expense",
+      "date": "2026-12-26",
+      "amount": 18000,
+      "category": "食品",
+      "memo": "おせち",
+      "waste": false
+    },
+    {
+      "id": 1765000000071,
+      "type": "expense",
+      "date": "2026-12-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000093,
+      "type": "expense",
+      "date": "2026-12-29",
+      "amount": 15800,
+      "category": "交通",
+      "memo": "帰省の新幹線",
+      "waste": false
+    },
+    {
+      "id": 1765000000094,
+      "type": "expense",
+      "date": "2026-12-29",
+      "amount": 4200,
+      "category": "交際",
+      "memo": "実家へのおみやげ",
+      "waste": false
+    },
+    {
+      "id": 1765000000110,
+      "type": "expense",
+      "date": "2027-01-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000111,
+      "type": "expense",
+      "date": "2027-01-02",
+      "amount": 15000,
+      "category": "その他",
+      "memo": "お年玉（甥・姪）",
+      "waste": false
+    },
+    {
+      "id": 1765000000103,
+      "type": "expense",
+      "date": "2027-01-03",
+      "amount": 5780,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000112,
+      "type": "expense",
+      "date": "2027-01-03",
+      "amount": 11000,
+      "category": "被服",
+      "memo": "福袋",
+      "waste": true
+    },
+    {
+      "id": 1765000000113,
+      "type": "expense",
+      "date": "2027-01-03",
+      "amount": 4900,
+      "category": "被服",
+      "memo": "セールのニット",
+      "waste": false
+    },
+    {
+      "id": 1765000000107,
+      "type": "expense",
+      "date": "2027-01-08",
+      "amount": 850,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": true
+    },
+    {
+      "id": 1765000000114,
+      "type": "expense",
+      "date": "2027-01-09",
+      "amount": 5500,
+      "category": "交際",
+      "memo": "友人と新年会",
+      "waste": false
+    },
+    {
+      "id": 1765000000097,
+      "type": "expense",
+      "date": "2027-01-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000104,
+      "type": "expense",
+      "date": "2027-01-10",
+      "amount": 4400,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000101,
+      "type": "expense",
+      "date": "2027-01-12",
+      "amount": 12400,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000102,
+      "type": "expense",
+      "date": "2027-01-14",
+      "amount": 6800,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000099,
+      "type": "expense",
+      "date": "2027-01-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000109,
+      "type": "expense",
+      "date": "2027-01-16",
+      "amount": 2480,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000105,
+      "type": "expense",
+      "date": "2027-01-17",
+      "amount": 5390,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000115,
+      "type": "expense",
+      "date": "2027-01-17",
+      "amount": 3500,
+      "category": "医療",
+      "memo": "婦人科検診",
+      "waste": false
+    },
+    {
+      "id": 1765000000100,
+      "type": "expense",
+      "date": "2027-01-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000108,
+      "type": "expense",
+      "date": "2027-01-20",
+      "amount": 1230,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": true
+    },
+    {
+      "id": 1765000000106,
+      "type": "expense",
+      "date": "2027-01-24",
+      "amount": 3940,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000116,
+      "type": "expense",
+      "date": "2027-01-24",
+      "amount": 2400,
+      "category": "娯楽",
+      "memo": "映画（2本）",
+      "waste": false
+    },
+    {
+      "id": 1765000000095,
+      "type": "income",
+      "date": "2027-01-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000096,
+      "type": "expense",
+      "date": "2027-01-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000098,
+      "type": "expense",
+      "date": "2027-01-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000117,
+      "type": "expense",
+      "date": "2027-01-30",
+      "amount": 7700,
+      "category": "その他",
+      "memo": "美容院（カット・カラー）",
+      "waste": false
+    },
+    {
+      "id": 1765000000134,
+      "type": "expense",
+      "date": "2027-02-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000127,
+      "type": "expense",
+      "date": "2027-02-03",
+      "amount": 5300,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000135,
+      "type": "expense",
+      "date": "2027-02-07",
+      "amount": 2400,
+      "category": "医療",
+      "memo": "耳鼻科（花粉症）",
+      "waste": false
+    },
+    {
+      "id": 1765000000136,
+      "type": "expense",
+      "date": "2027-02-07",
+      "amount": 1800,
+      "category": "医療",
+      "memo": "花粉症の薬",
+      "waste": false
+    },
+    {
+      "id": 1765000000131,
+      "type": "expense",
+      "date": "2027-02-08",
+      "amount": 910,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": false
+    },
+    {
+      "id": 1765000000120,
+      "type": "expense",
+      "date": "2027-02-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000128,
+      "type": "expense",
+      "date": "2027-02-10",
+      "amount": 5330,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000124,
+      "type": "expense",
+      "date": "2027-02-12",
+      "amount": 11800,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000137,
+      "type": "expense",
+      "date": "2027-02-12",
+      "amount": 3000,
+      "category": "交際",
+      "memo": "職場のバレンタイン",
+      "waste": false
+    },
+    {
+      "id": 1765000000138,
+      "type": "expense",
+      "date": "2027-02-13",
+      "amount": 2800,
+      "category": "食品",
+      "memo": "自分用の高級チョコ",
+      "waste": true
+    },
+    {
+      "id": 1765000000125,
+      "type": "expense",
+      "date": "2027-02-14",
+      "amount": 6500,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000122,
+      "type": "expense",
+      "date": "2027-02-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000133,
+      "type": "expense",
+      "date": "2027-02-16",
+      "amount": 2980,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000129,
+      "type": "expense",
+      "date": "2027-02-17",
+      "amount": 3920,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000126,
+      "type": "expense",
+      "date": "2027-02-18",
+      "amount": 4600,
+      "category": "水道光熱",
+      "memo": "水道代（2か月分）",
+      "waste": false
+    },
+    {
+      "id": 1765000000123,
+      "type": "expense",
+      "date": "2027-02-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000132,
+      "type": "expense",
+      "date": "2027-02-20",
+      "amount": 1180,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": false
+    },
+    {
+      "id": 1765000000139,
+      "type": "expense",
+      "date": "2027-02-21",
+      "amount": 12500,
+      "category": "娯楽",
+      "memo": "ミュージカル",
+      "waste": false
+    },
+    {
+      "id": 1765000000130,
+      "type": "expense",
+      "date": "2027-02-24",
+      "amount": 4770,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000118,
+      "type": "income",
+      "date": "2027-02-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000119,
+      "type": "expense",
+      "date": "2027-02-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000140,
+      "type": "expense",
+      "date": "2027-02-26",
+      "amount": 2600,
+      "category": "日用品",
+      "memo": "空気清浄機のフィルター",
+      "waste": false
+    },
+    {
+      "id": 1765000000121,
+      "type": "expense",
+      "date": "2027-02-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000156,
+      "type": "expense",
+      "date": "2027-03-01",
+      "amount": 3000,
+      "category": "交通",
+      "memo": "交通系ICカードのチャージ",
+      "waste": false
+    },
+    {
+      "id": 1765000000149,
+      "type": "expense",
+      "date": "2027-03-03",
+      "amount": 4750,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000157,
+      "type": "expense",
+      "date": "2027-03-06",
+      "amount": 12800,
+      "category": "被服",
+      "memo": "春物ジャケット",
+      "waste": false
+    },
+    {
+      "id": 1765000000153,
+      "type": "expense",
+      "date": "2027-03-08",
+      "amount": 460,
+      "category": "食品",
+      "memo": "コンビニ",
+      "waste": false
+    },
+    {
+      "id": 1765000000143,
+      "type": "expense",
+      "date": "2027-03-10",
+      "amount": 4580,
+      "category": "通信",
+      "memo": "スマホ",
+      "waste": false,
+      "fixedId": 2
+    },
+    {
+      "id": 1765000000150,
+      "type": "expense",
+      "date": "2027-03-10",
+      "amount": 3800,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000147,
+      "type": "expense",
+      "date": "2027-03-12",
+      "amount": 8900,
+      "category": "水道光熱",
+      "memo": "電気代",
+      "waste": false
+    },
+    {
+      "id": 1765000000148,
+      "type": "expense",
+      "date": "2027-03-14",
+      "amount": 5200,
+      "category": "水道光熱",
+      "memo": "ガス代",
+      "waste": false
+    },
+    {
+      "id": 1765000000158,
+      "type": "expense",
+      "date": "2027-03-14",
+      "amount": 10000,
+      "category": "その他",
+      "memo": "甥の入学祝い",
+      "waste": false
+    },
+    {
+      "id": 1765000000145,
+      "type": "expense",
+      "date": "2027-03-15",
+      "amount": 1490,
+      "category": "サブスク",
+      "memo": "動画配信",
+      "waste": false,
+      "fixedId": 4
+    },
+    {
+      "id": 1765000000155,
+      "type": "expense",
+      "date": "2027-03-16",
+      "amount": 3440,
+      "category": "日用品",
+      "memo": "ドラッグストア",
+      "waste": false
+    },
+    {
+      "id": 1765000000151,
+      "type": "expense",
+      "date": "2027-03-17",
+      "amount": 3970,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000159,
+      "type": "expense",
+      "date": "2027-03-19",
+      "amount": 5000,
+      "category": "交際",
+      "memo": "職場の送別会",
+      "waste": false
+    },
+    {
+      "id": 1765000000146,
+      "type": "expense",
+      "date": "2027-03-20",
+      "amount": 1080,
+      "category": "サブスク",
+      "memo": "音楽配信",
+      "waste": false,
+      "fixedId": 5
+    },
+    {
+      "id": 1765000000154,
+      "type": "expense",
+      "date": "2027-03-20",
+      "amount": 810,
+      "category": "食品",
+      "memo": "カフェ",
+      "waste": false
+    },
+    {
+      "id": 1765000000160,
+      "type": "expense",
+      "date": "2027-03-22",
+      "amount": 3200,
+      "category": "医療",
+      "memo": "歯科（定期検診）",
+      "waste": false
+    },
+    {
+      "id": 1765000000152,
+      "type": "expense",
+      "date": "2027-03-24",
+      "amount": 4730,
+      "category": "食品",
+      "memo": "スーパー",
+      "waste": false
+    },
+    {
+      "id": 1765000000141,
+      "type": "income",
+      "date": "2027-03-25",
+      "amount": 285000,
+      "category": "給料",
+      "memo": "給与",
+      "waste": false
+    },
+    {
+      "id": 1765000000142,
+      "type": "expense",
+      "date": "2027-03-25",
+      "amount": 85000,
+      "category": "住居",
+      "memo": "家賃",
+      "waste": false,
+      "fixedId": 1
+    },
+    {
+      "id": 1765000000144,
+      "type": "expense",
+      "date": "2027-03-27",
+      "amount": 5280,
+      "category": "通信",
+      "memo": "光回線",
+      "waste": false,
+      "fixedId": 3
+    },
+    {
+      "id": 1765000000161,
+      "type": "expense",
+      "date": "2027-03-28",
+      "amount": 2600,
+      "category": "食品",
+      "memo": "お花見のお弁当",
+      "waste": false
+    },
+    {
+      "id": 1765000000162,
+      "type": "expense",
+      "date": "2027-03-29",
+      "amount": 7700,
+      "category": "その他",
+      "memo": "美容院（カット・カラー）",
+      "waste": false
+    }
+  ],
+  "budgets": {
+    "2026-09": {
+      "total": 230000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 10000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 15000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 8000,
+        "医療": 8000,
+        "サブスク": 3000,
+        "その他": 18000
+      },
+      "memo": "通常の月。旅行や大きな買い物は計画的に。"
+    },
+    "2026-10": {
+      "total": 276000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 10000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 15000,
+        "通信": 10000,
+        "娯楽": 40000,
+        "交通": 22000,
+        "医療": 15000,
+        "サブスク": 3000,
+        "その他": 18000
+      },
+      "memo": "温泉旅行と健康診断の月。"
+    },
+    "2026-11": {
+      "total": 255000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 35000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 15000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 8000,
+        "医療": 8000,
+        "サブスク": 3000,
+        "その他": 18000
+      },
+      "memo": "冬物のコートを買う予定。"
+    },
+    "2026-12": {
+      "total": 298000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 55000,
+        "被服": 10000,
+        "交際": 22000,
+        "日用品": 8000,
+        "水道光熱": 15000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 22000,
+        "医療": 8000,
+        "サブスク": 3000,
+        "その他": 45000
+      },
+      "memo": "ボーナス月。忘年会・帰省・ふるさと納税あり。"
+    },
+    "2027-01": {
+      "total": 254000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 15000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 22000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 8000,
+        "医療": 8000,
+        "サブスク": 3000,
+        "その他": 30000
+      },
+      "memo": "お年玉あり。冬のセールで買いすぎに注意。"
+    },
+    "2027-02": {
+      "total": 239000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 10000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 22000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 8000,
+        "医療": 10000,
+        "サブスク": 3000,
+        "その他": 18000
+      },
+      "memo": "花粉症の季節。"
+    },
+    "2027-03": {
+      "total": 242000,
+      "byCategory": {
+        "住居": 85000,
+        "食品": 35000,
+        "被服": 15000,
+        "交際": 15000,
+        "日用品": 8000,
+        "水道光熱": 15000,
+        "通信": 10000,
+        "娯楽": 15000,
+        "交通": 8000,
+        "医療": 8000,
+        "サブスク": 3000,
+        "その他": 25000
+      },
+      "memo": "春物の準備と入学祝い。"
+    }
+  },
+  "fixedCosts": [
+    {
+      "id": 1,
+      "name": "家賃",
+      "category": "住居",
+      "amount": 85000,
+      "day": 25,
+      "lastAddedMonth": "2027-03"
+    },
+    {
+      "id": 2,
+      "name": "スマホ",
+      "category": "通信",
+      "amount": 4580,
+      "day": 10,
+      "lastAddedMonth": "2027-03"
+    },
+    {
+      "id": 3,
+      "name": "光回線",
+      "category": "通信",
+      "amount": 5280,
+      "day": 27,
+      "lastAddedMonth": "2027-03"
+    },
+    {
+      "id": 4,
+      "name": "動画配信",
+      "category": "サブスク",
+      "amount": 1490,
+      "day": 15,
+      "lastAddedMonth": "2027-03"
+    },
+    {
+      "id": 5,
+      "name": "音楽配信",
+      "category": "サブスク",
+      "amount": 1080,
+      "day": 20,
+      "lastAddedMonth": "2027-03"
+    }
+  ]
+}

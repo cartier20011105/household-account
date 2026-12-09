@@ -1,0 +1,902 @@
+/* =========================================
+   色や大きさの設定（ここを変えると全体が変わる）
+   ========================================= */
+:root {
+  --bg: #f3f4f8;
+  --surface: #ffffff;
+  --border: #e5e7ef;
+  --text: #1a1d2e;
+  --muted: #6b7088;
+
+  --accent: #5b5bd6;          /* メインの色（ボタンなど） */
+  --accent-soft: #ececfd;
+  --income: #0f9d6e;          /* 収入 */
+  --expense: #e5484d;         /* 支出 */
+  --warning: #f5a524;         /* 予算80%以上 */
+  --waste: #f2711c;           /* 無駄遣い */
+  --waste-soft: #fff4ec;
+
+  --hero-1: #aab8ff;          /* サマリーの背景（ラベンダー → ピンク） */
+  --hero-2: #f6a8cf;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(20, 22, 40, 0.04), 0 8px 24px rgba(20, 22, 40, 0.06);
+}
+
+/* hidden 属性を付けた部品は必ず隠す（display の指定より優先する） */
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 40px 20px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 数字の幅をそろえて、金額を読みやすくする */
+.summary-value,
+.num,
+#month-label,
+.bar-header > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   見出し
+   ========================================= */
+.page-header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  margin: 20px 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hint,
+#empty-message,
+#no-budget-message {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   カード
+   ========================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* 2列のレイアウト（左：収支を登録、右：月ごとの一覧） */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* 一覧のほうを広くする */
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.two-columns .card {
+  margin-bottom: 0;
+}
+
+/* 画面が狭いとき（スマホなど）は縦に並べる */
+@media (max-width: 800px) {
+  body {
+    padding: 24px 12px 48px;
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   サマリー（明るい色のカード）
+   ========================================= */
+.card-hero {
+  background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 100%);
+  border: none;
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(91, 91, 214, 0.22);
+}
+
+.hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-hero h2,
+.card-hero #month-label {
+  margin: 0;
+  color: #1f1b4d; /* 色の付いた背景でも読みやすい濃い紺 */
+}
+
+/* 月の切り替え */
+.month-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#month-label {
+  min-width: 110px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(60, 50, 140, 0.15);
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* サマリーの数字の箱 */
+.summary {
+  display: grid;
+  /* 幅に合わせて横に並ぶ。1つの箱は「-¥9,999,999」（7桁）が入る幅以上にする */
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.summary-item {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: #f7f8fb;
+  overflow: hidden;
+}
+
+/* 箱の左はしの色の線 */
+.summary-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--line, transparent);
+}
+
+.accent-income  { --line: var(--income); }
+.accent-expense { --line: var(--expense); }
+.accent-budget  { --line: var(--accent); }
+.accent-balance { --line: #a5a8ff; }
+.accent-waste   { --line: var(--waste); background: var(--waste-soft); }
+
+.card-hero .summary-item {
+  background: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(60, 50, 140, 0.12);
+}
+
+.summary-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+
+.summary-value {
+  display: block;
+  white-space: nowrap; /* 金額の途中で改行しない */
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* 金額の下の小さな補足（1日あたり使える額） */
+.summary-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* サマリーの中の色 */
+.card-hero .income { color: var(--income); }
+.card-hero .expense { color: var(--expense); }
+.card-hero .minus { color: var(--expense); }
+
+.minus {
+  color: var(--expense);
+}
+
+.waste-text {
+  color: var(--waste);
+}
+
+/* =========================================
+   フォーム
+   ========================================= */
+form label,
+.card > label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+input[type="date"],
+input[type="number"],
+input[type="text"],
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fafbfd;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* 支出／収入の切り替え（ボタンのような見た目にする） */
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: #eef0f5;
+}
+
+.type-switch label {
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+/* 丸いラジオボタンは隠して、ラベル全体をボタンにする */
+.type-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-switch label:has(input:checked) {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(20, 22, 40, 0.1);
+}
+
+.type-switch label:has(input[value="expense"]:checked) {
+  color: var(--expense);
+}
+
+.type-switch label:has(input[value="income"]:checked) {
+  color: var(--income);
+}
+
+/* チェックボックス */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--waste);
+}
+
+.checkbox-label:has(input:checked) {
+  border-color: var(--waste);
+  background: var(--waste-soft);
+  color: var(--waste);
+}
+
+/* =========================================
+   ボタン
+   ========================================= */
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(91, 91, 214, 0.3);
+}
+
+.btn-primary:hover {
+  background: #4a4ac4;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  background: #f3f4f8;
+}
+
+#record-form .btn-primary {
+  flex: 1;
+}
+
+/* =========================================
+   一覧
+   ========================================= */
+/* 一覧が横に長いときは、表の部分だけ横スクロールする */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f1f6;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background 0.12s;
+}
+
+tbody tr:hover {
+  background: #f8f9fc;
+}
+
+.num {
+  text-align: right;
+  font-weight: 600;
+}
+
+td.expense { color: var(--expense); }
+td.income  { color: var(--income); }
+
+/* 種類のバッジ */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-expense {
+  background: #fdecec;
+  color: var(--expense);
+}
+
+.badge-income {
+  background: #e6f6f0;
+  color: var(--income);
+}
+
+/* 固定費から自動で記録したもの */
+.badge-fixed {
+  margin-left: 6px;
+  padding: 1px 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* 無駄タグが付いた行 */
+tr.waste,
+tr.waste:hover {
+  background: var(--waste-soft);
+}
+
+.waste-button {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: #b4b7c6;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.waste-button:hover {
+  border-color: var(--waste);
+  color: var(--waste);
+}
+
+.waste-button.on {
+  border-color: var(--waste);
+  background: var(--waste);
+  color: #fff;
+}
+
+/* 編集・削除 */
+.row-actions {
+  text-align: right;
+}
+
+.row-button {
+  margin-left: 4px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.row-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.row-button.danger:hover {
+  background: #fdecec;
+  color: var(--expense);
+}
+
+/* =========================================
+   カテゴリ別内訳
+   ========================================= */
+/* 帯グラフ（全支出 = 100%） */
+.breakdown-chart {
+  display: flex;
+  gap: 2px; /* 区切りどうしのすき間 */
+  height: 28px;
+  margin-bottom: 16px;
+}
+
+.bd-segment {
+  flex-basis: 0;     /* 幅は flex-grow（金額）の比率だけで決まる */
+  min-width: 3px;    /* とても小さい金額でも見えるようにする */
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  cursor: default;
+  transition: opacity 0.12s;
+}
+
+/* 1つにカーソルを乗せると、ほかを少し薄くする */
+.breakdown-chart:hover .bd-segment {
+  opacity: 0.45;
+}
+
+.breakdown-chart:hover .bd-segment:hover,
+.bd-segment:focus-visible {
+  opacity: 1;
+}
+
+.bd-segment:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* 文字の左の余白は区切りの内側の余白ではなく文字に付ける（区切りの幅が金額の比率どおりになるように） */
+.bd-segment-label {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 表のカテゴリ名の前の色の印 */
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+  vertical-align: 0;
+}
+
+/* 詳細の表 */
+#no-breakdown-message {
+  margin: 0 0 8px;
+}
+
+/* 先月比：増えた（使いすぎ）は赤、減ったは緑、同じ・比べられないときはグレー */
+.diff {
+  font-weight: 600;
+}
+
+.diff-up {
+  color: var(--expense);
+}
+
+.diff-down {
+  color: var(--income);
+}
+
+.diff-none {
+  color: #b4b7c6;
+}
+
+.breakdown-total-diff {
+  margin-left: 16px;
+}
+
+/* 0円のカテゴリの行は薄く表示する（先月比は色を残す） */
+.breakdown-table tr.is-zero td:not(.diff) {
+  color: #b4b7c6;
+  font-weight: 400;
+}
+
+.breakdown-table tr.is-zero .swatch {
+  opacity: 0.35;
+}
+/* 2列の並び（カテゴリ別内訳の詳細、カテゴリ別予算で使う） */
+.two-col-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  align-items: start;
+}
+
+/* 画面が狭いときは1列にする（右の列の見出しは重ねて出さない） */
+@media (max-width: 800px) {
+  .two-col-list {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col-list > table:last-child thead {
+    display: none;
+  }
+}
+
+/* 合計の行 */
+.breakdown-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 12px 10px;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-total-percent {
+  margin-left: 16px;
+  color: var(--muted);
+}
+
+/* グラフの吹き出し */
+.chart-tooltip {
+  position: fixed;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgba(20, 22, 40, 0.2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip-title {
+  font-weight: 700;
+}
+
+/* =========================================
+   予算の消化率バー
+   ========================================= */
+.bar-row {
+  margin-bottom: 18px;
+}
+
+.bar-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 月の予算のバー（カテゴリの2列の上に、線で区切って置く） */
+#budget-total-bar:not(:empty) {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 1列になったとき、左の列の最後と右の列の最初の間にもすき間をあける */
+@media (max-width: 800px) {
+  .budget-bars-grid > div:first-child > .bar-row:last-child {
+    margin-bottom: 18px;
+  }
+}
+
+/* 予算が設定されていないカテゴリ */
+.bar-row.no-limit .bar-header > span:first-child {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.bar-header > span:first-child {
+  font-weight: 600;
+}
+
+.bar-header > span:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef0f5;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c7cf0, var(--accent));
+  transition: width 0.4s ease;
+}
+
+.bar-fill.warning {
+  background: linear-gradient(90deg, #ffc857, var(--warning));
+}
+
+.bar-fill.over {
+  background: linear-gradient(90deg, #ff7a7e, var(--expense));
+}
+
+.bar-row.over .bar-header > span {
+  color: var(--expense);
+  font-weight: 700;
+}
+
+/* カテゴリ名の横の「超過」「残りわずか」マーク */
+.status-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.status-over {
+  background: var(--expense);
+  color: #fff;
+}
+
+.status-low {
+  background: #fff4d6;
+  color: #b7791f;
+}
+
+/* =========================================
+   予算の設定
+   ========================================= */
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0 16px;
+  margin-top: 12px;
+}
+
+/* 前の月の予算を引き継いでいるときのお知らせ */
+.notice {
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: #3f3fa8;
+  font-size: 13px;
+}
+
+/* =========================================
+   固定費・サブスク
+   ========================================= */
+/* 入力欄を横1列に並べる（狭い画面では折り返す） */
+.fixed-form {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1.2fr 0.8fr;
+  gap: 0 12px;
+  align-items: start;
+  margin: 16px 0 8px;
+}
+
+.fixed-form .fixed-this-month {
+  grid-column: 1 / 3;
+  margin-bottom: 0;
+}
+
+/* 「今月分も記録する」は無駄遣いのオレンジではなく、メインの紫にする */
+.fixed-this-month input {
+  accent-color: var(--accent);
+}
+
+.fixed-this-month:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.fixed-form .buttons {
+  grid-column: 3 / 5;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .fixed-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fixed-form .fixed-this-month,
+  .fixed-form .buttons {
+    grid-column: 1 / -1;
+  }
+
+  .fixed-form .buttons {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+   バックアップ
+   ========================================= */
+.backup-buttons {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.backup-message {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #e6f6f0;
+  color: var(--income);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.backup-message.error {
+  background: #fdecec;
+  color: var(--expense);
+}
+
+#budget-saved-message {
+  color: var(--income);
+  font-size: 13px;
+  font-weight: 600;
+}

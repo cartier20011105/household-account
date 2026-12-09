@@ -1,0 +1,10 @@
+# npm install で入るライブラリ（package.json から作り直せるのでコミットしない）
+node_modules/
+
+# テストのカバレッジの結果
+coverage/
+
+# OS が作るファイル
+Thumbs.db
+desktop.ini
+.DS_Store

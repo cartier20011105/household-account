@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なおみちゃんの家計簿</title>
+  <!-- フォント（ネットにつながっていないときは、パソコンにあるフォントで表示される） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>なおみちゃんの家計簿</h1>
+    <p class="tagline">予算内で暮らせているか、無駄遣いがないかをチェック</p>
+  </header>
+
+  <!-- サマリー（月の切り替えもここ） -->
+  <section class="card card-hero">
+    <div class="hero-head">
+      <h2>今月のサマリー</h2>
+      <div class="month-switch">
+        <button type="button" class="icon-button" id="prev-month" aria-label="前の月">‹</button>
+        <span id="month-label"></span>
+        <button type="button" class="icon-button" id="next-month" aria-label="次の月">›</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-item accent-income">
+        <span class="summary-label">収入</span>
+        <span class="summary-value income" id="income-total"></span>
+      </div>
+      <div class="summary-item accent-expense">
+        <span class="summary-label">支出</span>
+        <span class="summary-value expense" id="expense-total"></span>
+      </div>
+      <div class="summary-item accent-budget">
+        <span class="summary-label">残り予算</span>
+        <span class="summary-value" id="remaining-budget"></span>
+        <span class="summary-sub" id="daily-budget" hidden></span>
+      </div>
+      <div class="summary-item accent-balance">
+        <span class="summary-label">収支</span>
+        <span class="summary-value" id="balance"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 左：収支を登録／右：月ごとの一覧 -->
+  <div class="two-columns">
+    <!-- 入力フォーム -->
+    <section class="card">
+      <h2 id="form-title">収支を登録</h2>
+      <form id="record-form">
+        <div class="type-switch">
+          <label><input type="radio" name="type" value="expense" checked> 支出</label>
+          <label><input type="radio" name="type" value="income"> 収入</label>
+        </div>
+
+        <label>日付
+          <input type="date" id="date" required>
+        </label>
+
+        <label>金額（円）
+          <input type="number" id="amount" min="1" required>
+        </label>
+
+        <label>カテゴリ
+          <select id="category"></select>
+        </label>
+
+        <label>メモ
+          <input type="text" id="memo" placeholder="例：ランチ">
+        </label>
+
+        <label id="waste-field" class="checkbox-label">
+          <input type="checkbox" id="waste"> なくてもよかった
+        </label>
+
+        <div class="buttons">
+          <button type="submit" class="btn btn-primary" id="submit-button">登録</button>
+          <button type="button" class="btn btn-ghost" id="cancel-button" hidden>キャンセル</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 一覧 -->
+    <section class="card">
+      <h2>月ごとの一覧</h2>
+      <label>カテゴリで絞り込み
+        <select id="filter-category"></select>
+      </label>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>種類</th>
+              <th>カテゴリ</th>
+              <th class="num">金額</th>
+              <th>メモ</th>
+              <th>無駄</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="record-list"></tbody>
+        </table>
+      </div>
+      <p id="empty-message">この月の記録はありません。</p>
+    </section>
+  </div>
+
+  <!-- カテゴリ別内訳 -->
+  <section class="card">
+    <h2>カテゴリ別内訳</h2>
+    <div>
+      <!-- 帯グラフ（JavaScript で作る） -->
+      <div id="breakdown-chart" class="breakdown-chart"></div>
+      <p id="no-breakdown-message" class="hint">この月の支出はまだありません。</p>
+
+      <!-- 詳細（2列：左に前半、右に後半のカテゴリ） -->
+      <div class="two-col-list">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>カテゴリ</th>
+              <th class="num">金額</th>
+              <th class="num">割合</th>
+              <th class="num">先月比</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-list-left"></tbody>
+        </table>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>カテゴリ</th>
+              <th class="num">金額</th>
+              <th class="num">割合</th>
+              <th class="num">先月比</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-list-right"></tbody>
+        </table>
+      </div>
+
+      <!-- 合計 -->
+      <div class="breakdown-total">
+        <span>合計</span>
+        <span>
+          <span id="breakdown-total"></span>
+          <span class="breakdown-total-percent" id="breakdown-total-percent"></span>
+          <span id="breakdown-total-diff"></span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- カテゴリ別予算 -->
+  <section class="card">
+    <h2>カテゴリ別予算</h2>
+    <p id="no-budget-message">予算がまだ設定されていません。下の「予算の設定」から設定してください。</p>
+    <!-- 月の予算（1本、横いっぱい） -->
+    <div id="budget-total-bar"></div>
+    <!-- カテゴリごと（2列） -->
+    <div id="budget-bars" class="two-col-list budget-bars-grid"></div>
+  </section>
+
+  <!-- 無駄遣い -->
+  <section class="card">
+    <h2>今月の無駄遣い</h2>
+    <div class="summary">
+      <div class="summary-item accent-waste">
+        <span class="summary-label">なくてもよかった支出</span>
+        <span class="summary-value waste-text" id="waste-total"></span>
+      </div>
+      <div class="summary-item accent-waste">
+        <span class="summary-label">件数</span>
+        <span class="summary-value" id="waste-count"></span>
+      </div>
+    </div>
+    <p id="waste-rate" class="hint"></p>
+  </section>
+
+  <!-- 予算の設定 -->
+  <section class="card">
+    <h2>予算の設定（<span id="budget-month-label"></span>）</h2>
+    <p class="hint">上の「今月のサマリー」で表示している月の予算を設定します。月を切り替えると、その月の予算に変わります。</p>
+    <p id="budget-inherit-message" class="notice" hidden></p>
+    <form id="budget-form">
+      <label>月の予算（円）
+        <input type="number" id="budget-total" min="0" placeholder="例：150000">
+      </label>
+      <p class="hint">カテゴリ別の予算を入力すると、その合計が自動で入ります。あとから手で書き換えることもできます。</p>
+
+      <h3>カテゴリ別の予算（円）</h3>
+      <p class="hint">空欄のカテゴリは消化率を表示しません。</p>
+      <div id="budget-category-inputs" class="budget-grid"></div>
+
+      <label>メモ
+        <textarea id="budget-memo" rows="3" placeholder="例：今月は旅行があるので娯楽を多めにした"></textarea>
+      </label>
+
+      <div class="buttons">
+        <button type="submit" class="btn btn-primary">予算を保存</button>
+        <span id="budget-saved-message" hidden>保存しました</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- 固定費・サブスク -->
+  <section class="card">
+    <h2 id="fixed-form-title">固定費・サブスク</h2>
+    <p class="hint">登録した固定費は、新しい月になって初めてページを開いたときに、その月の分が「毎月の日」の日付で自動で支出に記録されます。</p>
+
+    <form id="fixed-form" class="fixed-form">
+      <label>名前
+        <input type="text" id="fixed-name" placeholder="例：家賃、動画配信" required>
+      </label>
+      <label>カテゴリ
+        <select id="fixed-category"></select>
+      </label>
+      <label>金額（円）
+        <input type="number" id="fixed-amount" min="1" required>
+      </label>
+      <label>毎月の日
+        <input type="number" id="fixed-day" min="1" max="31" value="1" required>
+      </label>
+      <label class="checkbox-label fixed-this-month" id="fixed-this-month-field">
+        <input type="checkbox" id="fixed-this-month" checked> 今月分も記録する
+      </label>
+      <div class="buttons">
+        <button type="submit" class="btn btn-primary" id="fixed-submit-button">追加</button>
+        <button type="button" class="btn btn-ghost" id="fixed-cancel-button" hidden>キャンセル</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>名前</th>
+            <th>カテゴリ</th>
+            <th>毎月</th>
+            <th class="num">金額</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="fixed-list"></tbody>
+      </table>
+    </div>
+    <p id="fixed-empty-message" class="hint">固定費はまだ登録されていません。</p>
+
+    <!-- 見直し用の合計 -->
+    <div class="breakdown-total" id="fixed-totals">
+      <span>合計</span>
+      <span>
+        月 <span id="fixed-monthly-total"></span>
+        <span class="breakdown-total-percent">年 <span id="fixed-yearly-total"></span></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- バックアップ -->
+  <section class="card">
+    <h2>バックアップ</h2>
+    <p class="hint">記録・予算・固定費をまとめて1つのファイル（JSON）に保存します。データはこのブラウザの中にだけ保存されているので、ときどきバックアップを取っておくと安心です。</p>
+    <div class="buttons backup-buttons">
+      <button type="button" class="btn btn-primary" id="export-button">バックアップを保存</button>
+      <button type="button" class="btn btn-ghost" id="import-button">バックアップから復元</button>
+      <!-- ファイルを選ぶ部品は隠しておき、「復元」ボタンから開く -->
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-message" class="backup-message" hidden></p>
+  </section>
+
+  <!-- グラフにカーソルを乗せたときの吹き出し -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
